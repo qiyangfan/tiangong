@@ -30,10 +30,10 @@
     "lines": 83
   },
   "devDependencies": {
-    "@axe-core/playwright": "^4.14.0",
-    "@playwright/test": "^1.56.0",
-    "@types/node": "^24.10.1",
+    "@axe-core/playwright": "^4.14.1",
+    "@playwright/test": "^1.65.1",
+    "@types/node": "^26.6.11",
     "nyc": "^18.0.0",
-    "typescript": "^5.9.3"
+    "typescript": "^7.0.2"
   }
 }
