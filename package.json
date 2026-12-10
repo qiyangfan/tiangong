@@ -9,6 +9,7 @@
     "node": ">=24"
   },
   "scripts": {
+    "prelint": "pnpm --filter @tiangong/contracts build",
     "lint": "eslint .",
     "lint:fix": "eslint . --fix",
     "lint:style": "stylelint \"apps/web/src/**/*.{css,vue}\" \"apps/miniapp/src/**/*.{scss,vue}\" --allow-empty-input",
