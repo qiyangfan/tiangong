@@ -8,7 +8,8 @@ coverage/
 *.log
 
 # runtime artifacts
-storage/
+# 上传文件的落盘目录；路径写全是避免连带忽略源码目录 apps/api/src/common/storage/
+apps/api/storage/
 *.tsbuildinfo
 apps/miniapp/unpackage/
 .turbo/
