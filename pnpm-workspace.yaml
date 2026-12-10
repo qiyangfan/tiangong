@@ -27,6 +27,20 @@ overrides:
   '@dcloudio/uni-automator>ws': ^8.21.0
   # miniapp 的 uni 工具链钉 vite 5，只能留 vitest 3；tinypool 升到 2.1.2 修 RCE 通告
   'vitest@^3.0.0>tinypool': 2.1.2
+  # prisma 6.x 把 effect 钉在 3.21.0（GHSA-7589-6fvf-x4pw），升到已修复的 3.22.x
+  effect: ^3.22.1
+  # jest 27 与 vitest 经 jsdom 16 带入的 ws 7.x（GHSA-37g9-w4hg-h9qr）；jsdom 16 只认 7.x，留在该线升级
+  'jsdom@16.7.0>ws': ^7.5.14
+  # uni 工具链内嵌 express 4.20 的 dev 服务器带入的旧版（审计 2026-12-10，仅 dev 链路）：
+  # qs、send 留在同一大版本，cookie 对齐 express 5 所用的 0.7
+  'express@4.20.0>qs': ^6.16.1
+  'express@4.20.0>cookie': ^0.7.0
+  'serve-static@1.16.0>send': ^0.19.0
+  # markdownlint 经 micromark-extension-math 带入的 katex 0.16（GHSA-238p-pmpm-9mq7）；
+  # 上游仍声明 ^0.16，已实测 0.18 下数学语法的 lint 结果不变
+  katex: ^0.18.2
+  # uni 工具链钉死的 postcss-selector-parser 6.1.2（GHSA-rj75-hqrm-r3gf），同一大版本内升到已修复版本
+  'postcss-selector-parser@6.1.2': ^6.1.5
 
 # 逐条裁决后的残留（其余由 overrides 修掉）：
 # - GHSA-587h-7wmj-h5pm：vite 需 ≥6.4.4，uni 工具链钉 5.x，升级等 uni 官方发版

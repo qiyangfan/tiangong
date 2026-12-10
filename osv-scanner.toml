@@ -1,0 +1,129 @@
+# osv-scanner 的逐条裁决记录。pnpm audit 的门槛是「高危及以上」且已在 pnpm-workspace.yaml
+# 用 overrides 修掉可修项；本文件登记的是锁文件里仍然报出、但当前无法或不应当强修的条目，
+# 每条带理由与复查日期，到期后扫描会重新报错。
+#
+# 2026-12-10 审计：以下条目除特别说明外，均只存在于小程序工具链（构建、测试、代码检查）
+# 的 dev 依赖里，不进入对外交付的运行时产物。
+
+# vue-i18n：已安装 11.4.27，高于公告给出的修复版本 11.4.14；公告另有一条自 7.0.0 起未闭合的
+# 范围，导致修复后的版本仍被报出（GitHub 依赖审计不报本条）。
+[[IgnoredVulns]]
+id = "GHSA-mp7h-j8pr-w35w"
+reason = "已装版本高于修复版本 11.4.14，公告范围未闭合造成的误报"
+effectiveUntil = 2027-03-10
+
+# vite：uni 工具链（uni-app-vite → @vitejs/plugin-vue）钉在 5.4.x，修复需 6.4.4+，
+# 升级等 uni 官方适配；仅构建期使用。
+[[IgnoredVulns]]
+id = "GHSA-587h-7wmj-h5pm"
+reason = "uni 工具链钉 vite 5.4.x，修复需 6.4.4+，等 uni 官方适配；仅构建期 dev 依赖"
+effectiveUntil = 2027-03-10
+
+[[IgnoredVulns]]
+id = "GHSA-4w7w-66w2-5vf9"
+reason = "uni 工具链钉 vite 5.4.x，修复需 6.4.4+，等 uni 官方适配；仅构建期 dev 依赖"
+effectiveUntil = 2027-03-10
+
+[[IgnoredVulns]]
+id = "GHSA-698v-4r3x-3vcv"
+reason = "uni 工具链钉 vite 5.4.x，修复需 6.4.4+，等 uni 官方适配；仅构建期 dev 依赖"
+effectiveUntil = 2027-03-10
+
+[[IgnoredVulns]]
+id = "GHSA-9jrq-w75r-8gcw"
+reason = "uni 工具链钉 vite 5.4.x，修复需 6.4.4+，等 uni 官方适配；仅构建期 dev 依赖"
+effectiveUntil = 2027-03-10
+
+[[IgnoredVulns]]
+id = "GHSA-fx2h-pf6j-xcff"
+reason = "uni 工具链钉 vite 5.4.x，修复需 6.4.4+，等 uni 官方适配；仅构建期 dev 依赖"
+effectiveUntil = 2027-03-10
+
+[[IgnoredVulns]]
+id = "GHSA-r825-w8mm-5pxw"
+reason = "uni 工具链钉 vite 5.4.x，修复需 6.4.4+，等 uni 官方适配；仅构建期 dev 依赖"
+effectiveUntil = 2027-03-10
+
+[[IgnoredVulns]]
+id = "GHSA-rq7h-c2jc-7f22"
+reason = "uni 工具链钉 vite 5.4.x，修复需 6.4.4+，等 uni 官方适配；仅构建期 dev 依赖"
+effectiveUntil = 2027-03-10
+
+[[IgnoredVulns]]
+id = "GHSA-v6wh-96g9-6wx3"
+reason = "uni 工具链钉 vite 5.4.x，修复需 6.4.4+，等 uni 官方适配；仅构建期 dev 依赖"
+effectiveUntil = 2027-03-10
+
+# @intlify/core-base：uni 工具链钉 9.1.11，9.14.x 起不再导出 uni 内置运行时依赖的
+# handleFlatJson（见 pnpm-workspace.yaml 的 overrides 说明），无兼容修复版本。
+[[IgnoredVulns]]
+id = "GHSA-8rc2-428q-7ww3"
+reason = "uni 工具链钉 @intlify/core-base 9.1.11，9.14.x 与 uni 运行时不兼容，无兼容修复版本"
+effectiveUntil = 2027-03-10
+
+[[IgnoredVulns]]
+id = "GHSA-x8qp-wqqm-57ph"
+reason = "uni 工具链钉 @intlify/core-base 9.1.11，9.14.x 与 uni 运行时不兼容，无兼容修复版本"
+effectiveUntil = 2027-03-10
+
+# esbuild：uni 工具链钉 0.20 / 0.21，修复需 0.25+；仅构建期使用。
+[[IgnoredVulns]]
+id = "GHSA-67mh-4wv8-2f99"
+reason = "uni 工具链钉 esbuild 0.20 / 0.21，修复需 0.25+；仅构建期 dev 依赖"
+effectiveUntil = 2027-03-10
+
+# vitest / @vitest/mocker：小程序只能用 vitest 3（受 uni 的 vite 5 约束），修复需 4.1.11+。
+[[IgnoredVulns]]
+id = "GHSA-82fw-gwwq-j7x9"
+reason = "小程序的 vitest 3 受 uni 的 vite 5 约束，修复需 4.1.11+；仅测试期 dev 依赖"
+effectiveUntil = 2027-03-10
+
+[[IgnoredVulns]]
+id = "GHSA-qxg6-89mg-rqv8"
+reason = "小程序的 vitest 3 受 uni 的 vite 5 约束，修复需 4.1.12+；仅测试期 dev 依赖"
+effectiveUntil = 2027-03-10
+
+# @babel/core：uni 工具链钉 7.25.2，修复需 7.29.6+；仅构建期使用。
+[[IgnoredVulns]]
+id = "GHSA-4x5r-pxfx-6jf8"
+reason = "uni 工具链钉 @babel/core 7.25.2，修复需 7.29.6+；仅构建期 dev 依赖"
+effectiveUntil = 2027-03-10
+
+# phin：经 jimp 由 uni-mp-alipay 带入，上游没有修复版本。
+[[IgnoredVulns]]
+id = "GHSA-x565-32qp-m3vf"
+reason = "phin 经 jimp 由 uni-mp-alipay 带入，上游无修复版本；仅构建期 dev 依赖"
+effectiveUntil = 2027-03-10
+
+# glob、minimatch：修复版本需跨大版本，使用方（@nestjs/cli、nyc、eslint-import-resolver-typescript
+# 等开发工具）钉在旧版本范围，强行覆盖会让这些工具失去上游声明的兼容性。
+[[IgnoredVulns]]
+id = "GHSA-3g3m-2fjr-6pw4"
+reason = "glob 修复需跨大版本（≥14），使用方为钉旧版的开发工具链；仅 dev 依赖"
+effectiveUntil = 2027-03-10
+
+[[IgnoredVulns]]
+id = "GHSA-c6wh-w8c3-cv3g"
+reason = "glob 修复需跨大版本（≥14.0.6），使用方为钉旧版的开发工具链；仅 dev 依赖"
+effectiveUntil = 2027-03-10
+
+[[IgnoredVulns]]
+id = "GHSA-qxr8-q827-836c"
+reason = "glob 修复需跨大版本（≥14.0.6），使用方为钉旧版的开发工具链；仅 dev 依赖"
+effectiveUntil = 2027-03-10
+
+[[IgnoredVulns]]
+id = "GHSA-c859-jr93-m5j4"
+reason = "minimatch 修复需跨大版本（≥11），使用方为钉旧版的开发工具链；仅 dev 依赖"
+effectiveUntil = 2027-03-10
+
+[[IgnoredVulns]]
+id = "GHSA-g3hv-75wg-m249"
+reason = "minimatch 修复需跨大版本（≥11），使用方为钉旧版的开发工具链；仅 dev 依赖"
+effectiveUntil = 2027-03-10
+
+# @tootallnate/once：http-proxy-agent 钉 1.1.2，2.x 与其不兼容；只用于测试环境 jsdom 的代理支持。
+[[IgnoredVulns]]
+id = "GHSA-vpq2-c234-7xj6"
+reason = "http-proxy-agent 钉 1.1.2 且与 2.x 不兼容；仅测试环境 jsdom 的代理支持，dev 依赖"
+effectiveUntil = 2027-03-10
