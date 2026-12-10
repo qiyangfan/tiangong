@@ -1,5 +1,5 @@
 import { defineConfig } from '@playwright/test';
-import { API_URL, WEB_URL, apiServerEnv } from './src/env';
+import { API_URL, WEB_API_BASE_URL, WEB_URL, apiServerEnv } from './src/env';
 
 export default defineConfig({
   testDir: 'tests',
@@ -31,9 +31,11 @@ export default defineConfig({
       url: WEB_URL,
       reuseExistingServer: !process.env['CI'],
       timeout: 60_000,
-      // vite 代理 /api 指向本套 e2e api 实例（进程 env 优先于 .env.development）
+      // vite 代理 /api 指向本套 e2e api 实例（进程 env 优先于 .env.development）；
+      // .env.development 不入库、CI 上不存在，接口前缀同样必须在这里显式注入
       env: {
         VITE_DEV_PROXY_TARGET: API_URL,
+        VITE_API_BASE_URL: WEB_API_BASE_URL,
         VITE_COVERAGE: process.env['E2E_COVERAGE'] ?? '',
       },
     },

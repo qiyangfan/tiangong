@@ -8,9 +8,12 @@ import path from 'node:path';
  */
 const API_PORT = 3001;
 const WEB_PORT = 5174;
+/** 接口路径前缀：浏览器经 vite 同源代理访问；直连 api 时拼在 API_URL 之后。 */
+const API_PREFIX = '/api/v1';
 export const API_URL = `http://localhost:${API_PORT}`;
 export const WEB_URL = `http://localhost:${WEB_PORT}`;
-export const API_BASE = `${API_URL}/api/v1`;
+export const WEB_API_BASE_URL = API_PREFIX;
+export const API_BASE = `${API_URL}${API_PREFIX}`;
 
 /** e2e 数据源：与集成测试同一约定（TEST_DATABASE_URL 覆盖，默认本地共享栈 tiangong_test）。 */
 export const TEST_DB_URL =
