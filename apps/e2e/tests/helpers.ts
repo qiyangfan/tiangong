@@ -1,4 +1,4 @@
-import type { APIRequestContext, Page } from '@playwright/test';
+import { expect, type APIRequestContext, type Locator, type Page } from '@playwright/test';
 import { API_BASE, E2E_ADMIN, E2E_NOPERM } from '../src/env';
 
 export type AuthHeaders = { Authorization: string };
@@ -91,6 +91,26 @@ export async function logoutViaUi(page: Page): Promise<void> {
   await page.locator('.el-dropdown-menu__item').filter({ hasText: '退出登录' }).click();
   await page.locator('.el-message-box').getByRole('button', { name: '确定' }).click();
   await page.waitForURL('**/login');
+}
+
+/** AI 面板抽屉；取最后一个以避开正在离场的过渡节点。 */
+export function aiDrawer(page: Page): Locator {
+  return page.locator('.el-drawer').last();
+}
+
+/** UI 登录后打开 AI 面板，等到空状态文案出现。 */
+export async function openAiPanel(page: Page): Promise<Locator> {
+  await loginViaUi(page);
+  await page.getByRole('button', { name: 'AI 助手' }).click();
+  const drawer = aiDrawer(page);
+  await expect(drawer.getByText('向 AI 描述你要完成的操作')).toBeVisible();
+  return drawer;
+}
+
+/** 在 AI 面板输入并发送一条消息。 */
+export async function sendAiMessage(page: Page, text: string): Promise<void> {
+  await aiDrawer(page).locator('textarea').fill(text);
+  await aiDrawer(page).getByRole('button', { name: '发送' }).click();
 }
 
 /** 内容类 e2e fixture 前缀：套件开跑前统一回收上一轮残留。 */
