@@ -1,6 +1,6 @@
 # ADR-0001: TypeScript 全栈模块化单体
 
-状态：Accepted（作为启动基准，具体版本实施时验证） | 日期：2026-11-07
+状态：Accepted（小程序选型已被 [ADR-0010](0010-remove-miniapp-client.md) 取代） | 日期：2026-11-07
 
 ## 背景
 

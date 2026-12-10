@@ -4,7 +4,7 @@
 
 ## Purpose
 
-定义平台级 API 契约与运行基线：/api/v1 统一响应与分页验证、live/ready 可用性探针、Prometheus 文本基础运行指标、DTO 契约隔离，以及 Web 与小程序跨端共享契约的构建约束。
+定义平台级 API 契约与运行基线：/api/v1 统一响应与分页验证、live/ready 可用性探针、Prometheus 文本基础运行指标、DTO 契约隔离，以及 Web 与 API 共享契约的构建约束。
 
 ## Requirements
 
@@ -38,11 +38,11 @@
 - **WHEN** API 返回
 - **THEN** 不含 passwordHash。
 
-### Requirement: 跨端构建
+### Requirement: 契约构建
 
-系统 SHALL 使 Web 与微信小程序消费同一套版本化 API 契约并通过构建检查。
+系统 SHALL 使 Web 与 API 消费同一套版本化 API 契约并通过构建检查。
 
-#### Scenario: 跨端构建验收
+#### Scenario: 契约构建验收
 
 - **GIVEN** DTO 字段发生不兼容变化
 - **WHEN** 运行 typecheck

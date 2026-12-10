@@ -12,18 +12,17 @@
 
 ## 栈与工程边界
 
-Node.js 适用稳定 LTS + TypeScript strict + NestJS + Prisma + PostgreSQL 18 + Vue3/Vite/Element Plus + uni-app(Vue3/TS) + pnpm workspace + REST/OpenAPI + Docker Compose。单体模块化。先核实实际版本及兼容矩阵，锁定依赖、提交 lockfile。不得自行改 React/Taro、RuoYi、微服务、多租户。
+Node.js 适用稳定 LTS + TypeScript strict + NestJS + Prisma + PostgreSQL 18 + Vue3/Vite/Element Plus + pnpm workspace + REST/OpenAPI + Docker Compose。单体模块化。先核实实际版本及兼容矩阵，锁定依赖、提交 lockfile。不得自行改 React/Taro、RuoYi、微服务、多租户。
 
 ## 做事方法
 
 1. 阅读现状与约束，生成实施计划，按 M0-M4 分阶段完成；初始化官方 OpenSpec，不要伪造工具安装。
 2. 建立真实工程；优先实现 auth/users/roles/permissions/menus 的闭环和 Web 管理 UI。
 3. 补完字典、参数、操作日志、登录日志、文件管理、代码生成器及示范 SampleRecord。
-4. uni-app 至少支持登录、我的、导航和 SampleRecord 真实读写；不强制在小程序复制整套 PC 后台。
-5. 接上统一 API DTO、错误码、OpenAPI、请求追踪、环境校验、健康检查、数据库迁移、Docker Compose。
-6. 对每项能力实现测试与负例（尤其服务端 RBAC、敏感数据、文件上传、生成器不可覆盖）。
-7. 执行 lint/typecheck/unit/integration/e2e/build、空库迁移、真 DB 全链路。构建通过不等于业务完成。
-8. 更新 README、OpenSpec specs 与 ADR/部署手册，输出逐项验收矩阵和失败项。
+4. 接上统一 API DTO、错误码、OpenAPI、请求追踪、环境校验、健康检查、数据库迁移、Docker Compose。
+5. 对每项能力实现测试与负例（尤其服务端 RBAC、敏感数据、文件上传、生成器不可覆盖）。
+6. 执行 lint/typecheck/unit/integration/e2e/build、空库迁移、真 DB 全链路。构建通过不等于业务完成。
+7. 更新 README、OpenSpec specs 与 ADR/部署手册，输出逐项验收矩阵和失败项。
 
 ## 不允许
 
@@ -37,7 +36,7 @@ Node.js 适用稳定 LTS + TypeScript strict + NestJS + Prisma + PostgreSQL 18 +
 ## 最终交付报告（必须）
 
 - 本次实现的 P0 项目列表（每项附实际源码和测试入口）；P1/P2 未实施列表。
-- `pnpm` / Docker / 小程序构建命令与原始结果。
+- `pnpm` / Docker 构建命令与原始结果。
 - 数据库迁移/种子、API 文档、默认初始化、安全操作说明。
 - 未通过的检查、风险、安全限制、剩余任务。
 - 不得把本规范包本身当成已完成脚手架。

@@ -106,12 +106,12 @@ jobs:
       - run: pnpm docs:links
       # 重复率基线 3.62%（2026-11-19），阈值 4% 防回退
       - run: pnpm dup:check
-      # 死代码/未用依赖与导出：knip 已清零，按阻断执行；miniapp 因 uni 自动导入暂排除
+      # 死代码/未用依赖与导出：knip 已清零，按阻断执行
       - run: pnpm lint:dead
       - run: pnpm format:check
       # contracts 的类型产物是 typecheck/test 的解析前提，先构建（拓扑保证 contracts 先行）
       - run: pnpm build
-      # 产物体积预算：web gzip 总量 + 微信小程序主包原始字节（主包硬限 2MB）
+      # 产物体积预算：仅检查 Web gzip 总量
       - run: pnpm size:check
       - run: pnpm typecheck
       # 覆盖率口径：api 含单元 + 集成（下方不再单跑集成），其余包为单测

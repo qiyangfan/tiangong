@@ -1,11 +1,10 @@
 # 前端异常韧性 — Implemented baseline specification
 
-> 已实现并通过验收（2026-11-07，变更 add-frontend-global-error-handling）：验收证据见 docs/quality/DELIVERY_REPORT.md 与测试套件（web/miniapp 全局异常单测 + 根门禁全绿；浏览器/微信开发者工具行为走查 NOT VERIFIED）。
+> 已实现并通过验收（2026-11-07，变更 add-frontend-global-error-handling）：验收证据见 docs/quality/DELIVERY_REPORT.md 与测试套件（web 全局异常单测）。
 
 ## Purpose
 
-定义两端前端异常兜底的目标基线：web 全局异常三入口统一收口与节流提示、动态路由构建失败
-中止导航、miniapp 全局异常兜底，以及 miniapp 错误链路 requestId 透传。
+定义 Web 前端异常处理的目标基线，包括全局异常监听、面向用户的节流提示，以及动态路由构建失败时中止导航并允许重试。
 
 ## Requirements
 
@@ -36,25 +35,3 @@ web 端 SHALL 注册 Vue `app.config.errorHandler`、window `unhandledrejection`
 - **GIVEN** 已恢复会话的用户整页刷新进入受保护路由
 - **WHEN** 菜单接口请求失败
 - **THEN** 导航被中止并出现错误提示，不产生 unhandled rejection，重试后正常进入。
-
-### Requirement: miniapp 全局异常兜底
-
-miniapp 端 SHALL 在 `App.vue` 注册 uni-app `onError` 与 `onUnhandledRejection`，并在
-`main.ts` 注册 `app.config.errorHandler`：异常统一进入 `reportError`（控制台原始输出 +
-节流 toast），生产环境错误不再完全静默。
-
-#### Scenario: 小程序未捕获异常
-
-- **WHEN** 小程序运行时发生 JS 错误或未捕获的 Promise 拒绝
-- **THEN** 控制台保留原始错误，用户收到节流后的通用提示。
-
-### Requirement: miniapp 错误链路 requestId 透传
-
-miniapp 请求层的业务错误对象 SHALL 携带服务端错误 envelope 中的 `requestId`，与 web 端
-`TgError` 字段对齐，支持用户报障时对齐服务端日志与审计记录。
-
-#### Scenario: 业务错误携带 requestId
-
-- **GIVEN** 服务端返回含 `requestId` 的错误 envelope
-- **WHEN** miniapp 请求层抛出 `TgError`
-- **THEN** `err.requestId` 与 envelope 中的值一致。

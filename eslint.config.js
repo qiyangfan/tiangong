@@ -16,9 +16,6 @@ export default tseslint.config(
       '**/dist/**',
       '**/coverage/**',
       'apps/api/prisma/migrations/**',
-      'apps/miniapp/unpackage/**',
-      // wot-design-uni 以官方 tarball vendor 进树（uni_modules 内联），第三方源码不进本仓检查程序
-      'apps/miniapp/src/uni_modules/**',
       '**/*.d.ts',
       'eslint.config.js',
     ],
@@ -46,8 +43,6 @@ export default tseslint.config(
     plugins: { import: importPlugin },
     settings: {
       'import/ignore': ['\\.css$'],
-      // uno.css 由 unocss vite 插件在构建期生成，磁盘上不存在实体文件
-      'import/core-modules': ['uno.css'],
       // 依赖图只认声明过的扩展名：不声明 .ts 时 no-cycle 对 TS 文件静默失效
       'import/parsers': { '@typescript-eslint/parser': ['.ts', '.tsx'] },
       'import/resolver': {

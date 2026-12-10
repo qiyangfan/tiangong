@@ -1,6 +1,5 @@
-// 构建体积预算：web 产物 gzip 总量与微信小程序主包原始字节，超标即失败。
-// 微信主包硬限 2MB，门禁取 1MiB 提前报警；web 预算按 2026-11-20 实测 714KiB 留 12% 余量。
-import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
+// web 构建产物 gzip 预算按 2026-11-20 实测 714KiB 留 12% 余量。
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { gzipSync } from 'node:zlib';
 
@@ -27,22 +26,8 @@ function gzipSize(dir) {
   return total;
 }
 
-function rawSize(dir) {
-  let total = 0;
-  walk(dir, (file) => {
-    total += statSync(file).size;
-  });
-  return total;
-}
-
 const targets = [
   { name: 'web js+css (gzip)', dir: 'apps/web/dist/assets', limit: 800 * KiB, measure: gzipSize },
-  {
-    name: 'mp-weixin main package (raw)',
-    dir: 'apps/miniapp/dist/build/mp-weixin',
-    limit: 1024 * KiB,
-    measure: rawSize,
-  },
 ];
 
 let failed = false;

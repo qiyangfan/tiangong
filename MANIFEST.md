@@ -1,5 +1,7 @@
 # 文件清单
 
+> 建仓时的初始规范包快照（2026-11-07），仅作历史记录；当前文件以仓库实际内容为准。
+
 - `.github/pull_request_template.md`
 - `.gitignore`
 - `AGENTS.md`

@@ -1,13 +1,13 @@
 # 天工 (tiangong)
 
-> 业务无关的全栈管理后台脚手架：NestJS + Prisma + PostgreSQL、Vue 3 + Element Plus、uni-app 小程序，
+> 业务无关的全栈管理后台脚手架：NestJS + Prisma + PostgreSQL、Vue 3 + Element Plus，
 > 共享 Zod 契约。面向人类与 Coding Agent 同一套事实源。
 
 ## 先读（按序）
 
 - AGENTS.md — 工作契约、门禁纪律、前端与 Git 约定（最高优先级入口）
 - CONSTITUTION.md — 不可违反的原则
-- docs/BUILD_PLAN.md §7.1 — 当前状态、环境基线、平台事实、已知坑
+- docs/BUILD_PLAN.md — 当前范围、环境与后续事项
 - docs/requirements/FUNCTION_MATRIX.md、ACCEPTANCE.md — 能力清单与验收
 - docs/adr/ — 架构决策；docs/architecture/UI_STYLEGUIDE.md — UI 规范
 - openspec/specs/ — 已验收能力；openspec/changes/ — 在途变更（改行为先改规格）
@@ -24,7 +24,7 @@
 
 - `pnpm lint && pnpm typecheck && pnpm test && pnpm build` — 最小门禁
 - `pnpm spec:validate` — OpenSpec 规格与变更校验（--all --strict）
-- 全量门禁命令见 docs/BUILD_PLAN.md §8 第 6 条；CI 为最终执法点
+- 其他检查见 docs/BUILD_PLAN.md 和 docs/quality/CI_PLAN.md；CI 为最终执法点
 - `pnpm gen:crud <name>` — 生成 CRUD 纵向骨架（七件产物，已存在即整体拒绝）
 
 ## 硬边界

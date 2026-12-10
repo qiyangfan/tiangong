@@ -1,6 +1,6 @@
 # ADR-0008: miniapp 组件层采用 wot-design-uni v1（uni_modules 内联安装）
 
-状态：Accepted | 日期：2026-11-08 | 关联 OpenSpec：adopt-wot-design-uni / miniapp-ui
+状态：Superseded（见 [ADR-0010](0010-remove-miniapp-client.md)） | 日期：2026-11-08 | 关联 OpenSpec：adopt-wot-design-uni / miniapp-ui
 
 ## 背景与问题
 

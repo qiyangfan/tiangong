@@ -34,7 +34,7 @@
 - `pnpm install --frozen-lockfile`（lockfile 建立后）
 - `pnpm lint && pnpm typecheck && pnpm test && pnpm build`
 - 依赖真实数据库的 integration/e2e、认证与权限负例、migration up、初始种子、容器健康检查
-- 至少一次 Web 与微信小程序共用 API 的真实纵向闭环
+- 至少一次 Web、API 与真实数据库的纵向验证
 - 未能运行的项目要明确标注 NOT VERIFIED，不可报告通过
 
 ## 协作约束

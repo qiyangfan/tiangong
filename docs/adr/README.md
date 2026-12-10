@@ -11,4 +11,5 @@ ADR 记录**为什么这样做**，不是重复现有行为规范。状态 Propo
 - [ADR-0007 错误文案国际化分层](0007-error-message-localization.md)
 - [ADR-0008 采用 wot-design-uni](0008-adopt-wot-design-uni.md)
 - [ADR-0009 平台 AI 入口](0009-platform-ai.md)
+- [ADR-0010 移除小程序客户端](0010-remove-miniapp-client.md)
 - [ADR 模板](TEMPLATE.md)

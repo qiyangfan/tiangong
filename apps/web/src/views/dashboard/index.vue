@@ -42,7 +42,6 @@ const stackItems = [
   'Element Plus',
   'Tailwind v4',
   'ECharts',
-  'uni-app',
 ];
 
 // ---- 运营概览图表：真实数据，口径=最近 100 条（UI_STYLEGUIDE 图表规矩）----

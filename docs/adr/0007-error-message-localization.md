@@ -1,6 +1,6 @@
 # ADR-0007: 错误文案国际化分层——契约码为契约，展示文案归客户端
 
-状态：Accepted（2026-11-07 修订：miniapp 文案单源升级为 vue-i18n 双语资源，分层不变量与决策不变） | 日期：2026-11-07 | 关联 OpenSpec：identity-access
+状态：Accepted（2026-11-07 修订：miniapp 文案单源升级为 vue-i18n 双语资源，分层不变量与决策不变；miniapp 端已于 2026-12-10 移除，见 [ADR-0010](0010-remove-miniapp-client.md)） | 日期：2026-11-07 | 关联 OpenSpec：identity-access
 
 ## 背景与问题
 

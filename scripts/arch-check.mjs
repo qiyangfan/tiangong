@@ -14,7 +14,6 @@ const depcruise = join(pkgDir, pkg.bin['dependency-cruise']);
 const targets = [
   ['apps/api', 'apps/api/tsconfig.json'],
   ['apps/web', 'apps/web/tsconfig.json'],
-  ['apps/miniapp', 'apps/miniapp/tsconfig.json'],
   ['apps/e2e', 'apps/e2e/tsconfig.json'],
   ['packages/contracts', 'packages/contracts/tsconfig.json'],
 ];

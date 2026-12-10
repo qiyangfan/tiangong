@@ -8,8 +8,6 @@
   "ignores": [
     "**/node_modules/**",
     "**/dist/**",
-    "apps/miniapp/src/uni_modules/**",
-    "apps/miniapp/unpackage/**",
     // 已归档变更保持提交时原貌，不再回改
     "openspec/changes/archive/**",
   ],

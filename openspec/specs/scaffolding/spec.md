@@ -4,7 +4,7 @@
 
 ## Purpose
 
-定义代码生成器与示范纵向闭环的目标基线：模板化确定性生成 CRUD 全套产物、对手工修改文件的防覆盖保护，以及 SampleRecord 示范模块的跨端读写一致性要求。
+定义代码生成器与示范纵向闭环的目标基线：模板化确定性生成 CRUD 全套产物、对手工修改文件的防覆盖保护，以及 SampleRecord 示范模块的Web 读写与持久化要求。
 
 ## Requirements
 
@@ -30,10 +30,10 @@
 
 ### Requirement: 示范纵向闭环
 
-系统 SHALL 包含通用示例实体 SampleRecord，完整实现 Web CRUD、小程序查询/更新、DB 持久化。
+系统 SHALL 包含通用示例实体 SampleRecord，完整实现 Web CRUD 和 DB 持久化。
 
 #### Scenario: 示范纵向闭环验收
 
 - **GIVEN** Web 新增 SampleRecord
-- **WHEN** 小程序查询
+- **WHEN** Web 重新查询
 - **THEN** 返回同一条数据库记录。

@@ -8,7 +8,6 @@ coverage
 **/coverage
 storage
 apps/api/storage
-apps/miniapp
 docs
 openspec
 agent-prompts

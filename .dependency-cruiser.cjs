@@ -44,16 +44,6 @@ module.exports = {
       to: { path: '^apps/web/src/(api|views|components|router|stores)/' },
     },
     {
-      name: 'miniapp-pages-isolated',
-      severity: 'error',
-      comment: '页面之间不互相 import，共享逻辑下沉到 stores/utils',
-      from: { path: '^apps/miniapp/src/pages/([^/]+)/' },
-      to: {
-        path: '^apps/miniapp/src/pages/([^/]+)/',
-        pathNot: '^apps/miniapp/src/pages/$1/',
-      },
-    },
-    {
       name: 'e2e-src-no-tests',
       severity: 'error',
       from: { path: '^apps/e2e/src/' },
@@ -63,7 +53,7 @@ module.exports = {
   options: {
     doNotFollow: { path: 'node_modules' },
     exclude: {
-      path: 'node_modules|/dist/|/coverage/|uni_modules|unpackage|playwright-report|test-results',
+      path: 'node_modules|/dist/|/coverage/|playwright-report|test-results',
     },
     tsPreCompilationDeps: true,
   },
